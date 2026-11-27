@@ -1,0 +1,85 @@
+/* style.css — the page around the canvas: a black room with a 16:9 window in it.
+   The canvas keeps its own 1280x720 backing store and CSS only scales it, so the display's layout
+   is identical on every machine and a screenshot is the same pixels everywhere. */
+
+:root {
+  color-scheme: dark;
+  --ink: #05080c;
+  --phosphor: #7dffa8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--ink);
+  color: #d8e2dc;
+  font-family: "DejaVu Sans", "Liberation Sans", Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+#screen {
+  display: block;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  background: #0a1016;
+  /* A flight display should look like glass, not like a web page. */
+  box-shadow: 0 0 0 1px rgba(125, 255, 168, 0.18), 0 24px 80px rgba(0, 0, 0, 0.75);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#hint {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(5, 14, 12, 0.72);
+  border: 1px solid rgba(125, 255, 168, 0.22);
+  color: rgba(216, 226, 220, 0.82);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 1.4s ease;
+}
+
+#hint strong {
+  color: var(--phosphor);
+  font-weight: 700;
+}
+
+#hint.faded {
+  opacity: 0;
+}
+
+/* A screenshot pose shows the frame and nothing else. */
+body.shot #hint {
+  display: none;
+}
+
+body.shot #screen {
+  box-shadow: none;
+}
+
+.notice {
+  position: absolute;
+  inset: auto 0 45% 0;
+  text-align: center;
+  color: #ffcf4d;
+}
